@@ -3,25 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DGK CAD Studio — Photo to CAD Vectors, DGK, DXF, STL & CNC G-code Generator</title>
-<meta name="description" content="DGK CAD Studio converts photos and drawings into CAD vectors, PowerSHAPE-compatible DGK, DXF, SVG, STL and CNC G-code for Fanuc & Heidenhain. Free 18-file trial for Windows.">
-<meta name="keywords" content="DGK file, photo to CAD, CNC G-code generator, DXF converter, PowerSHAPE DGK, STL from photo, vector tracing, CNC software, wood CNC, laser cutting vectors">
+<title>DGK CAD Studio — Photo to CAD Vectors, DGK, DXF, STL & CNC G-code</title>
+<meta name="description" content="Convert photos and drawings into CAD vectors, PowerSHAPE-compatible DGK, DXF, SVG, STL 3D models, and Fanuc/Heidenhain CNC G-code on Windows 10/11.">
+<meta name="keywords" content="DGK file, photo to CAD, CNC G-code generator, DXF converter, PowerSHAPE DGK, STL from photo, vector tracing, CNC software, Fanuc, Heidenhain">
 <meta name="author" content="ZakaUllah Bhatti">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0ea5e9">
-<link rel="canonical" href="https://dgkcadstudio.netlify.app/">
+<link rel="canonical" href="https://zakabhatti6370.github.io/dgk-cad-studio/">
 
-<!-- Open Graph / Social sharing -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://dgkcadstudio.netlify.app/">
+<meta property="og:url" content="https://zakabhatti6370.github.io/dgk-cad-studio/">
 <meta property="og:title" content="DGK CAD Studio — Photo to CAD Vectors, DGK & CNC G-code">
-<meta property="og:description" content="Turn any photo into CAD vectors, DGK, DXF, STL and CNC G-code. Free 18-file trial. Windows 10/11.">
+<meta property="og:description" content="Turn photos into CAD vectors, PowerSHAPE DGK, DXF, STL, and CNC G-code offline on Windows. Free trial available.">
 <meta property="og:site_name" content="DGK CAD Studio">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DGK CAD Studio — Photo to CAD / CNC Vectors & G-code">
-<meta name="twitter:description" content="Photo to CAD vectors, DGK, DXF, STL and CNC G-code — one Windows tool. Free trial.">
+<meta name="twitter:description" content="Photo to CAD vectors, DGK, DXF, STL, and CNC G-code in one Windows tool.">
 
-<!-- Structured data for Google -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,46 +28,62 @@
   "name": "DGK CAD Studio",
   "applicationCategory": "DesignApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free 18-export trial" },
-  "author": { "@type": "Person", "name": "ZakaUllah Bhatti" },
+  "softwareVersion": "1.0.0",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free trial with one-time license activation"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "ZakaUllah Bhatti",
+    "url": "https://zakabhatti6370.github.io/My-portfolio/index.html"
+  },
   "description": "Converts photos and drawings into CAD vectors, PowerSHAPE-compatible DGK, DXF, SVG, STL and CNC G-code for Fanuc and Heidenhain controllers.",
-  "url": "https://dgkcadstudio.netlify.app/"
+  "url": "https://zakabhatti6370.github.io/dgk-cad-studio/"
 }
 </script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { font-family: 'Segoe UI', Arial, sans-serif; color: #334155; background: #f5f9fc; line-height: 1.6; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-  /* Navbar */
   nav { background: rgba(255,255,255,.96); border-bottom: 1px solid #dbeafe; padding: 14px 0; position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); box-shadow: 0 4px 18px rgba(51,65,85,.06); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; }
-  .logo { color: #0f4c81; font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { color: #0f4c81; font-size: 20px; font-weight: 800; letter-spacing: .5px; text-decoration: none; }
   .logo span { color: #0ea5e9; }
-  .navlinks a { color: #475569; text-decoration: none; margin-left: 22px; font-size: 14px; font-weight: 600; }
+  .navlinks { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
+  .navlinks a { color: #475569; text-decoration: none; font-size: 14px; font-weight: 600; }
   .navlinks a:hover { color: #0284c7; }
   .btn-nav { background: #0ea5e9; color: #fff !important; padding: 9px 18px; border-radius: 8px; font-weight: 800; box-shadow: 0 5px 14px rgba(14,165,233,.18); }
   .btn-nav:hover { background: #0284c7; }
 
-  /* Hero */
-  .hero { background: linear-gradient(135deg, #eff8ff 0%, #dbeafe 58%, #e0f7fa 100%); color: #0f2f4a; padding: 82px 0 72px; text-align: center; border-bottom: 1px solid #dbeafe; }
+  .hero { background: linear-gradient(135deg, #eff8ff 0%, #dbeafe 58%, #e0f7fa 100%); color: #0f2f4a; padding: 76px 0 64px; text-align: center; border-bottom: 1px solid #dbeafe; }
   .hero h1 { font-size: 44px; line-height: 1.16; margin-bottom: 18px; letter-spacing: -.8px; }
   .hero h1 span { color: #0284c7; }
   .hero p { font-size: 18px; color: #4a6680; max-width: 720px; margin: 0 auto 30px; }
   .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 14px 32px; border-radius: 9px; font-size: 16px; font-weight: 800; text-decoration: none; transition: .18s ease; }
+  .btn { display: inline-block; padding: 14px 30px; border-radius: 9px; font-size: 16px; font-weight: 800; text-decoration: none; transition: .18s ease; }
   .btn-primary { background: #0ea5e9; color: #fff; box-shadow: 0 8px 20px rgba(14,165,233,.22); }
-  .btn-primary:hover { background: #0284c7; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(14,165,233,.28); }
-  .btn-ghost { border: 2px solid #38bdf8; color: #0369a1; background: rgba(255,255,255,.55); }
+  .btn-primary:hover { background: #0284c7; transform: translateY(-2px); }
+  .btn-ghost { border: 2px solid #38bdf8; color: #0369a1; background: rgba(255,255,255,.65); }
   .btn-ghost:hover { background: #fff; }
   .hero-note { margin-top: 18px; font-size: 13px; color: #64748b; }
 
-  /* Sections */
   section { padding: 60px 0; }
   h2 { font-size: 32px; text-align: center; margin-bottom: 12px; color: #0f4c81; letter-spacing: -.4px; }
-  .sub { text-align: center; color: #64748b; max-width: 640px; margin: 0 auto 40px; }
+  .sub { text-align: center; color: #64748b; max-width: 660px; margin: 0 auto 38px; }
 
-  /* Features grid */
+  /* Ad / Visual Showcase */
+  .ad-box { background: #fff; border: 1px solid #dbe8f1; border-radius: 16px; padding: 24px; box-shadow: 0 10px 28px rgba(51,65,85,.07); }
+  .ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; align-items: center; }
+  .ad-media { border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; background: #0f172a; }
+  .ad-media img, .ad-media video { width: 100%; height: 260px; object-fit: cover; display: block; }
+  .ad-media video { background: #0f172a; }
+  .ad-caption { padding: 12px 14px; background: #f8fafc; font-size: 13px; color: #475569; border-top: 1px solid #e2e8f0; }
+
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
   .card { background: #fff; border: 1px solid #dbe8f1; border-radius: 14px; padding: 24px; box-shadow: 0 5px 18px rgba(51,65,85,.055); transition: .18s ease; }
   .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(14,165,233,.12); border-color: #7dd3fc; }
@@ -76,53 +91,47 @@
   .card h3 { font-size: 17px; margin-bottom: 8px; color: #0f172a; }
   .card p { font-size: 14px; color: #64748b; }
 
-  /* Formats table */
-  .formats { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; }
-  .formats table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .formats { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; overflow-x: auto; }
+  .formats table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
   .formats th { background: #0f78a8; color: #fff; padding: 12px 16px; text-align: left; }
   .formats td { padding: 11px 16px; border-top: 1px solid #e2e8f0; }
   .formats tr:nth-child(even) td { background: #f8fafc; }
-  .tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; margin: 2px 2px 2px 0; }
 
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; counter-reset: step; }
-  .step { text-align: center; padding: 20px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .step { text-align: center; padding: 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
   .step .num { width: 46px; height: 46px; margin: 0 auto 14px; background: #38bdf8; color: #0f172a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; }
-  .step h3 { font-size: 16px; margin-bottom: 6px; }
+  .step h3 { font-size: 16px; margin-bottom: 6px; color: #0f172a; }
   .step p { font-size: 13px; color: #64748b; }
 
-  /* Pricing / trial */
   .trial { background: linear-gradient(135deg, #dff3ff, #cfeafa); color: #0f4c81; border: 1px solid #9dd9ef; border-radius: 18px; padding: 44px; text-align: center; box-shadow: 0 12px 30px rgba(14,165,233,.08); }
   .trial h2 { color: #0f4c81; }
-  .trial p { color: #537790; margin-bottom: 24px; }
-  .trial .big { font-size: 46px; font-weight: 800; color: #0284c7; }
+  .trial p { color: #537790; margin-bottom: 18px; }
+  .trial .big { font-size: 42px; font-weight: 800; color: #0284c7; }
 
-  /* Contact */
   .contact { text-align: center; }
-  .contact .btn { background: #25d366; color: #fff; font-size: 17px; padding: 15px 36px; }
+  .contact .btn { background: #25d366; color: #fff; font-size: 16px; padding: 14px 32px; margin-top: 8px; }
   .contact .btn:hover { background: #1eb856; }
-  .contact p { color: #64748b; margin-top: 14px; font-size: 14px; }
-  #about { background: #eef7fb; border-top: 1px solid #d9eaf4; border-bottom: 1px solid #d9eaf4; }
+  .contact .btn-dl { background: #0ea5e9; margin-top: 0; margin-bottom: 16px; }
+  .contact .btn-dl:hover { background: #0284c7; }
+  .contact p { color: #64748b; margin-top: 12px; font-size: 14px; }
+  #about, #showcase { background: #eef7fb; border-top: 1px solid #d9eaf4; border-bottom: 1px solid #d9eaf4; }
 
   footer { background: #edf6fb; color: #64748b; text-align: center; padding: 26px 0; font-size: 13px; border-top: 1px solid #dbe8f1; }
   footer a { color: #0284c7; text-decoration: none; }
 
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
-    nav { padding: 10px 0; }
-    nav .wrap { align-items: flex-start; gap: 8px; }
-    .logo { font-size: 17px; margin-top: 7px; }
-    .navlinks { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; max-width: 255px; }
-    .navlinks a { margin-left: 10px; font-size: 12px; }
-    .navlinks a:nth-child(2), .navlinks a:nth-child(3), .navlinks a:nth-child(4) { display: none; }
-    .btn-nav { padding: 7px 11px !important; }
-    .hero { padding: 58px 0 52px; }
+    .navlinks { gap: 10px; }
+    .navlinks a { font-size: 12px; }
+    .btn-nav { padding: 7px 12px !important; }
+    .hero { padding: 54px 0 46px; }
     .hero h1 { font-size: 32px; }
     .hero p { font-size: 16px; }
-    section { padding: 48px 0; }
+    section { padding: 46px 0; }
     h2 { font-size: 27px; }
-    .trial { padding: 34px 18px; }
-    .trial .big { font-size: 38px; }
+    .trial { padding: 32px 18px; }
+    .trial .big { font-size: 34px; }
   }
 </style>
 </head>
@@ -130,13 +139,13 @@
 
 <nav>
   <div class="wrap">
-    <div class="logo">DGK <span>CAD</span> Studio</div>
+    <a href="#" class="logo">DGK <span>CAD</span> Studio</a>
     <div class="navlinks">
+      <a href="#showcase">Preview</a>
       <a href="#features">Features</a>
       <a href="#formats">Formats</a>
-      <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
-      <a href="https://drive.google.com/file/d/11EEMs4Ih-B0DyRu-Mvt0clnLW9sf-otc/view?usp=sharing" class="btn-nav">Download</a>
+      <a href="https://drive.google.com/file/d/11EEMs4Ih-B0DyRu-Mvt0clnLW9sf-otc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-nav">Download</a>
     </div>
   </div>
 </nav>
@@ -144,28 +153,48 @@
 <header class="hero">
   <div class="wrap">
     <h1>Photo to <span>CAD Vectors</span>, DGK &amp; CNC G-code</h1>
-    <p>Turn any photo or drawing into precision CAD vectors, PowerSHAPE-compatible DGK files, 3D STL models and ready-to-run CNC G-code — all in one Windows tool.</p>
+    <p>Turn any photo or drawing into precision CAD vectors, PowerSHAPE-compatible DGK files, 3D STL models, and ready-to-run CNC G-code in one Windows tool.</p>
     <div class="hero-btns">
-      <a href="https://drive.google.com/file/d/11EEMs4Ih-B0DyRu-Mvt0clnLW9sf-otc/view?usp=sharing" class="btn btn-primary">Download Free Trial</a>
-      <a href="https://wa.me/923216926370" target="_blank" class="btn btn-ghost">WhatsApp Support</a>
+      <a href="https://drive.google.com/file/d/11EEMs4Ih-B0DyRu-Mvt0clnLW9sf-otc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download Free Trial</a>
+      <a href="https://wa.me/923216926370?text=Hi%2C%20I%20want%20to%20know%20more%20about%20DGK%20CAD%20Studio" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">WhatsApp Support</a>
     </div>
-    <div class="hero-note">Windows 10 / 11 &bull; 64-bit &bull; No Python or extra software needed &bull; v1.0.0</div>
+    <div class="hero-note">Windows 10 / 11 (64-bit) &bull; Offline Desktop App &bull; v1.0.0</div>
   </div>
 </header>
+
+<section id="showcase">
+  <div class="wrap">
+    <h2>Built for Real Workshop &amp; CAD Workflows</h2>
+    <p class="sub">Inspect vector loops, 3D thickness, and coordinates before exporting to PowerSHAPE, CAD, or CNC controllers.</p>
+    <div class="ad-box">
+      <div class="ad-grid">
+        <div class="ad-media">
+          <img src="Photo- CAD Vectors.jpg" alt="DGK CAD Studio photo-to-CAD preview on a laptop in a CNC engineering workspace">
+          <div class="ad-caption"><strong>Photo-to-CAD Showcase:</strong> Convert workshop photos and drawings into clean CAD vectors.</div>
+        </div>
+        <div class="ad-media">
+          <video controls preload="metadata" poster="Photo- CAD Vectors.jpg">
+            <source src="Photo to CAD Vectors .Video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <div class="ad-caption"><strong>Live Video Preview:</strong> View the photo-to-CAD and CNC workflow in action.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">
     <h2>Everything a CNC / CAD shop needs</h2>
-    <p class="sub">From a simple phone photo to machine-ready files in seconds.</p>
+    <p class="sub">From a simple photo or drawing to clean vectors and machine-ready files.</p>
     <div class="grid">
-      <div class="card"><div class="ico">📷</div><h3>Photo → Vectors</h3><p>Auto-trace photos into clean CAD contours with adjustable threshold, contrast, blur and circle detection.</p></div>
-      <div class="card"><div class="ico">🧊</div><h3>3D Preview</h3><p>Interactive 3D viewer with your photo textured on the model — Top, Front, Right, Iso views, live X/Y readout.</p></div>
-      <div class="card"><div class="ico">📐</div><h3>DGK / DXF / SVG / CSV</h3><p>Export PowerSHAPE-compatible wireframe DGK plus DXF, SVG and coordinate CSV for any CAD or CAM software.</p></div>
-      <div class="card"><div class="ico">🖨️</div><h3>STL 3D Models</h3><p>Flat-plate STL for 3D printing and ArtCAM-style relief STL from photo depth — ready for slicers.</p></div>
-      <div class="card"><div class="ico">⚙️</div><h3>CNC G-code</h3><p>Fanuc &amp; Heidenhain posts — cut-out, pocket, engrave, drill. Toolpath preview before you cut.</p></div>
-      <div class="card"><div class="ico">🔁</div><h3>File Converter</h3><p>Convert between DGK, DXF, SVG, STL and OBJ — drag a file in, pick a format, done.</p></div>
-      <div class="card"><div class="ico">📂</div><h3>Open DGK Files</h3><p>Built-in DGK reader + checker — open, validate and inspect PowerSHAPE DGK files directly.</p></div>
-      <div class="card"><div class="ico">🔒</div><h3>Licensed &amp; Offline</h3><p>Works fully offline. Free 18-file trial, then a simple license key — no subscriptions.</p></div>
+      <div class="card"><div class="ico">📷</div><h3>Photo to Vectors</h3><p>Trace photos into CAD contours with adjustable threshold, contrast, blur, simplification, and circle detection.</p></div>
+      <div class="card"><div class="ico">🧊</div><h3>3D &amp; Vector Preview</h3><p>Inspect Top, Front, Right, and Iso 3D views with live X/Y coordinate readout and contour counts.</p></div>
+      <div class="card"><div class="ico">📐</div><h3>DGK / DXF / SVG / CSV</h3><p>Export PowerSHAPE-compatible wireframe DGK plus DXF, SVG, and coordinate CSV files.</p></div>
+      <div class="card"><div class="ico">🖨️</div><h3>STL 3D Models</h3><p>Generate flat-plate and relief STL meshes for 3D printing, slicers, and CAM workflows.</p></div>
+      <div class="card"><div class="ico">⚙️</div><h3>CNC G-code</h3><p>Generate Fanuc and Heidenhain toolpaths with preview before running on your machine.</p></div>
+      <div class="card"><div class="ico">🔁</div><h3>File Converter &amp; Checker</h3><p>Open, validate, and convert between DGK, DXF, SVG, STL, and OBJ formats quickly.</p></div>
     </div>
   </div>
 </section>
@@ -173,14 +202,18 @@
 <section id="formats" style="background:#fff;">
   <div class="wrap">
     <h2>Supported Formats</h2>
-    <p class="sub">One tool, every format your shop uses.</p>
+    <p class="sub">One Windows tool for tracing, inspecting, and converting CAD/CAM files.</p>
     <div class="formats">
       <table>
-        <tr><th>Input</th><th>Output</th><th>Use for</th></tr>
-        <tr><td>JPG / PNG photo</td><td><span class="tag">DGK</span> <span class="tag">DXF</span> <span class="tag">SVG</span> <span class="tag">CSV</span> <span class="tag">STL</span> <span class="tag">G-code</span></td><td>Tracing designs into machine files</td></tr>
-        <tr><td>DGK file</td><td><span class="tag">DXF</span> <span class="tag">SVG</span> <span class="tag">CSV</span> <span class="tag">STL</span></td><td>Opening &amp; converting PowerSHAPE files</td></tr>
-        <tr><td>DXF / SVG</td><td><span class="tag">DGK</span> <span class="tag">DXF</span> <span class="tag">CSV</span> <span class="tag">STL</span></td><td>CAD vector conversion</td></tr>
-        <tr><td>STL / OBJ</td><td><span class="tag">STL</span> <span class="tag">OBJ</span></td><td>3D mesh conversion</td></tr>
+        <thead>
+          <tr><th>Input</th><th>Output</th><th>Primary Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>JPG / PNG Photo or Webcam</td><td><span class="tag">DGK</span> <span class="tag">DXF</span> <span class="tag">SVG</span> <span class="tag">CSV</span> <span class="tag">STL</span> <span class="tag">G-code</span></td><td>Tracing designs into CAD vectors, 3D meshes, and toolpaths</td></tr>
+          <tr><td>DGK File</td><td><span class="tag">DXF</span> <span class="tag">SVG</span> <span class="tag">CSV</span> <span class="tag">STL</span></td><td>Inspecting and converting PowerSHAPE wireframe files</td></tr>
+          <tr><td>DXF / SVG</td><td><span class="tag">DGK</span> <span class="tag">DXF</span> <span class="tag">CSV</span> <span class="tag">STL</span></td><td>Vector format conversion for CAD/CAM software</td></tr>
+          <tr><td>STL / OBJ</td><td><span class="tag">STL</span> <span class="tag">OBJ</span></td><td>3D mesh conversion</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
@@ -188,12 +221,12 @@
 
 <section id="how">
   <div class="wrap">
-    <h2>How it works</h2>
-    <p class="sub">Three steps from photo to production file.</p>
+    <h2>How It Works</h2>
+    <p class="sub">Three simple steps from image to export.</p>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Open a photo</h3><p>Load a JPG/PNG of your design, or capture one with a webcam.</p></div>
-      <div class="step"><div class="num">2</div><h3>Adjust &amp; trace</h3><p>Tune threshold, contrast and detail — vectors appear live in the 3D preview.</p></div>
-      <div class="step"><div class="num">3</div><h3>Export</h3><p>Save as DGK, DXF, STL or generate CNC G-code — done.</p></div>
+      <div class="step"><div class="num">1</div><h3>Open a Photo</h3><p>Load a JPG or PNG image, or capture from your camera.</p></div>
+      <div class="step"><div class="num">2</div><h3>Tune &amp; Trace</h3><p>Adjust threshold, contrast, blur, and contour size while checking the live preview.</p></div>
+      <div class="step"><div class="num">3</div><h3>Export &amp; Verify</h3><p>Save DGK, DXF, SVG, STL, or G-code and verify contours in your target software.</p></div>
     </div>
   </div>
 </section>
@@ -201,25 +234,22 @@
 <section style="padding-top:0;">
   <div class="wrap">
     <div class="trial">
-      <h2>Try it free — 18 exports</h2>
-      <p>No signup, no card. Install and start tracing today.</p>
+      <h2>Test It First With the Free Trial</h2>
+      <p>Install on Windows 10/11 and test tracing and exports before activating a license.</p>
       <div class="big">FREE TRIAL</div>
-      <p style="margin-top:8px;">After the trial, a one-time license key unlocks the full tool.</p>
+      <p style="margin-top:8px;">Activate a license key via WhatsApp when you are ready for full access.</p>
     </div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <h2>What is DGK CAD Studio?</h2>
-    <p class="sub">A complete photo-to-CAD solution for CNC operators, woodworkers, laser cutting shops and makers.</p>
+    <h2>Why DGK CAD Studio?</h2>
+    <p class="sub">Designed for practical shop-floor and CAD/CAM tasks without cloud lock-in.</p>
     <div class="grid">
-      <div class="card"><h3>Photo Tracing</h3><p>Snap a photo of any design — a jali pattern, logo, PCB artwork or engraving — and the tool traces it into clean vector contours automatically. Adjust threshold, contrast and blur to get perfect results.</p></div>
-      <div class="card"><h3>DGK &amp; DXF Export</h3><p>Export PowerSHAPE-compatible wireframe DGK files plus AutoCAD DXF, SVG and coordinate CSV — ready for any CAD or CAM workflow.</p></div>
-      <div class="card"><h3>3D STL Models</h3><p>Generate flat-plate STL for 3D printing, or ArtCAM-style relief STL from photo depth — import directly into Cura, PrusaSlicer or your CAM software.</p></div>
-      <div class="card"><h3>CNC G-code</h3><p>Built-in Fanuc and Heidenhain post processors produce cut-out, pocket, engrave and drill G-code — with toolpath preview before you run the machine.</p></div>
-      <div class="card"><h3>File Converter</h3><p>Open and convert existing DGK, DXF, SVG, STL and OBJ files between formats — a built-in DGK reader validates PowerSHAPE files.</p></div>
-      <div class="card"><h3>Fully Offline</h3><p>Your files never leave your PC. No subscription, no cloud — one-time license after an 18-export free trial.</p></div>
+      <div class="card"><h3>Offline Execution</h3><p>Runs locally on your Windows PC so your designs and files stay on your machine.</p></div>
+      <div class="card"><h3>PowerSHAPE-Focused DGK</h3><p>Built to generate and inspect wireframe DGK geometry alongside standard DXF and STL outputs.</p></div>
+      <div class="card"><h3>Direct Developer Support</h3><p>Reach out directly on WhatsApp for license keys, setup questions, or sample testing.</p></div>
     </div>
   </div>
 </section>
@@ -227,12 +257,12 @@
 <section id="faq">
   <div class="wrap">
     <h2>Frequently Asked Questions</h2>
-    <p class="sub">Common questions about DGK CAD Studio.</p>
+    <p class="sub">Quick answers before you download and test.</p>
     <div class="grid">
-      <div class="card"><h3>Do I need PowerSHAPE installed?</h3><p>No. Normal DGK, DXF, STL and G-code export works without it. The optional "Solid DGK" feature uses PowerSHAPE only if you already have it licensed.</p></div>
-      <div class="card"><h3>Does it work offline?</h3><p>Yes — the tool runs fully offline. Your photos and files never leave your computer.</p></div>
-      <div class="card"><h3>How does licensing work?</h3><p>18 free exports, then a one-time license key tied to your PC. Message us on WhatsApp with your Machine ID and we send your key instantly.</p></div>
-      <div class="card"><h3>What photo quality is needed?</h3><p>A clear, well-lit photo with good contrast works best. The built-in adjusters let you fix shadows and blur.</p></div>
+      <div class="card"><h3>Do I need PowerSHAPE installed?</h3><p>No. Standard DGK, DXF, STL, and G-code exports work standalone; PowerSHAPE-specific solid actions require PowerSHAPE.</p></div>
+      <div class="card"><h3>Does it work offline?</h3><p>Yes. Tracing, previewing, and file exports run offline on Windows 10 and Windows 11.</p></div>
+      <div class="card"><h3>How do I get a license key?</h3><p>Send your Machine ID on WhatsApp to receive your license key after testing the free trial.</p></div>
+      <div class="card"><h3>What images trace best?</h3><p>Clear, high-contrast images with minimal background noise trace cleanest. Crop extra borders when needed.</p></div>
     </div>
   </div>
 </section>
@@ -240,19 +270,17 @@
 <section id="download" class="contact">
   <div class="wrap">
     <h2>Download DGK CAD Studio</h2>
-    <p class="sub">Windows installer — about 80 MB. Works on any Windows 10/11 PC, no extra software needed.</p>
-    <!-- ↓ NAYI FILE UPLOAD KARNE PAR YEH LINK BADLEIN -->
-    <a href="https://drive.google.com/file/d/11EEMs4Ih-B0DyRu-Mvt0clnLW9sf-otc/view?usp=sharing" class="btn" download>⬇ Download Setup (.exe)</a>
-    <p>Need a license or bulk pricing? Message us on WhatsApp.</p>
-    <a href="https://wa.me/923216926370?text=Hi%2C%20I%20want%20a%20license%20for%20DGK%20CAD%20Studio" target="_blank" class="btn" style="background:#25d366;">WhatsApp: +92 321 6926370</a>
+    <p class="sub">Windows 10 / 11 (64-bit) desktop package. Test first, then request a license key.</p>
+    <a href="https://drive.google.com/file/d/11EEMs4Ih-B0DyRu-Mvt0clnLW9sf-otc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-dl">Download Setup</a>
+    <p>Need a license key or help testing a sample? Message on WhatsApp:</p>
+    <a href="https://wa.me/923216926370?text=Hi%2C%20I%20want%20a%20license%20for%20DGK%20CAD%20Studio" target="_blank" rel="noopener noreferrer" class="btn">WhatsApp: +92 321 6926370</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p><strong>DGK CAD Studio v1.0.0</strong> &bull; Developed by <a href="https://zakabhatti6370.github.io/My-portfolio/index.html" target="_blank" rel="noopener noreferrer"><strong>ZakaUllah Bhatti</strong></a> &bull; <a href="https://github.com/zakabhatti6370" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    <p style="margin-top:6px;">© 2026 DGK CAD Studio. All rights reserved. &bull; <a href="#">Privacy</a></p>
-    
+    <p style="margin-top:6px;">&copy; 2026 DGK CAD Studio. All rights reserved. &bull; <a href="#faq">FAQ &amp; Privacy Info</a></p>
   </div>
 </footer>
 
