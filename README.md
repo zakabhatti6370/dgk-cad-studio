@@ -4,6 +4,7 @@ Install : pip install -r requirements.txt
 Run GUI : python dgk_cad_studio.py
 CLI     : python dgk_cad_studio.py photo.png --width 150 --thickness 5 --out output
 EXE     : build_exe.bat  ->  dist\DGK_CAD_Studio.exe
+<img width="1244" height="848" alt="photo-cad-vectors" src="https://github.com/user-attachments/assets/327a17f3-fd64-480b-a128-7efb5a42c24c" />
 
 Photo workflow
 --------------
