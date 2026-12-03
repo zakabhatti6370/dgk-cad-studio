@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dgkcadstudio.netlify.app/sitemap.xml
+Sitemap: https://zakabhatti6370.github.io/dgk-cad-studio/sitemap.xml
