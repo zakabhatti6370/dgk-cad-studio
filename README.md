@@ -1,97 +1,110 @@
-DGK CAD/CAM Studio (Python)
-===========================
-Install : pip install -r requirements.txt
-Run GUI : python dgk_cad_studio.py
-CLI     : python dgk_cad_studio.py photo.png --width 150 --thickness 5 --out output
-EXE     : build_exe.bat  ->  dist\DGK_CAD_Studio.exe
-<img width="1244" height="848" alt="photo-cad-vectors" src="https://github.com/user-attachments/assets/327a17f3-fd64-480b-a128-7efb5a42c24c" />
+# DGK CAD/CAM Studio (v3.2.1)
 
-Photo workflow
---------------
-Open photo loads an existing JPG / PNG / BMP / TIFF / WebP image for tracing.
-Photo -> DGK saves the current photo's traced wireframe contours directly as
-a .dgk file. Camera -> DGK opens the default Windows camera; Capture photo ->
-DGK loads the captured image and prompts for the output .dgk path. The app
-uses Python and OpenCV for image processing and camera capture.
+**Ek complete CAD/CAM desktop tool** — photo se DGK/DXF/STL/G-code tak, PowerMILL/PowerSHAPE projects ka browser, 30+ CAD drawing tools, aur 3D preview — mehngay CAD software ki zaroorat ke baghair.
 
-3D CAD Preview (PowerSHAPE style)
- Photo texture        : "Photo" checkbox on ho to original photo 3D model ki
-                        top face par textured nazar aati hai (Top/Iso/Bottom
-                        views mein); sides extruded plate ki tarah shade hote hain
- Left drag            : Rotate (orbit)
- Right / Middle drag  : Pan   (Shift + Left drag bhi pan karta hai)
- Mouse wheel          : Zoom (cursor ki jagah par)
- Double click         : Fit view
- Buttons / keys       : Top (T), Front (F), Right (R), Iso 3D (I), Fit (Home)
- Live readout         : cursor X/Y mm, centre se kitna Left/Right/Up/Down,
-                        aur Left edge se / Right edge tak / Bottom se / Top tak
- Snap                 : vertex ke paas jayen to Loop/Point number + circle radius
- Note                 : Front/Right view mein X/Y plane edge-on hota hai, wahan X/Y nahi dikhta (Top ya Iso use karein)
- Coordinate table     : Har vector point ka X/Y/Z; photo vectors ka Z = 0 mm (cut depth CNC settings mein hai)
+<p align="center">
+  <img width="1244" height="848" alt="DGK CAD/CAM Studio" src="https://github.com/user-attachments/assets/327a17f3-fd64-480b-a128-7efb5a42c24c" />
+</p>
 
-Outputs
- .dxf  - contours (circles as CIRCLE)   -> PowerSHAPE: File > Open / Import
- .stl  - plate (extruded, holes) and relief (ArtCAM-style heightmap), both watertight
- .svg  - vector preview
- .dgk  - PowerSHAPE-compatible wireframe export. Detected circles are written
-         as exact /wireframe/Arc records; contour segments are written as
-         shallow circular arcs (max ~0.02 mm deviation) so PowerSHAPE can open
-         the file directly. Export DGK also opens the Checker on that exact
-         saved file.
+---
 
-For a solid/surface .dgk, open the DXF/STL in PowerSHAPE and File > Save As .dgk.
+## Install
 
-File Convert (DXF / SVG / STL / OBJ / DGK)
-------------------------------------------
-"Convert File..." button (Export panel) se direct file-to-file conversion:
-  DXF  -> DXF, SVG, DGK, CSV, STL (5 mm plate extrude)
-  SVG  -> DXF, SVG, DGK, CSV, STL
-  DGK  -> DXF, SVG, DGK, CSV, STL
-  STL  -> STL (binary), OBJ
-  OBJ  -> STL (binary), OBJ
-DXF reader supports LINE, LWPOLYLINE (incl. bulges), POLYLINE/VERTEX,
-CIRCLE, ARC, ELLIPSE. SVG reader supports path (M/L/H/V/C/S/Q/T/A/Z,
-relative coords), shapes, and transforms. Vector inputs are recentred to
-mm coordinates; nested contours become holes automatically.
+- **Setup Installer:** `DGK_CAD_Studio_Setup_v3.exe` *(double-click → Next → Install)*
+- **Portable EXE:** `DGK_CAD_Studio_v3.2.1.exe` *(kisi bhi folder se seedha chalega — extra software ki zaroorat nahi)*
 
-PowerSHAPE bridge (optional)
-----------------------------
-If PowerShape/PowerMill is installed and licensed on the PC, the GUI button
-"Export Solid DGK via PowerSHAPE" builds a watertight plate STL, imports it into
-PowerSHAPE through the PowerShape.Application COM object, and asks PowerSHAPE to
-export a native .dgk. This path needs a working PowerSHAPE install/registration;
-it is not a standalone writer. If PowerSHAPE is not installed, the button reports
-the missing install instead of producing a fake solid DGK.
+---
 
-Open DGK
---------
-The GUI can open and geometrically validate DGK files containing planar full
-circles (dgkArc3) and closed polylines (dgkPolyline2). These imported contours
-can be previewed, exported, and used for the existing CNC toolpaths. The reader
-is tolerant: solid/surface/topology records (topFace, dgkSurf, NURBS, etc.) are
-skipped and counted in the status bar instead of rejecting the whole file;
-if a file has usable wireframe geometry it still imports. Files that are pure
-solid B-rep (geometry stored in faces/curves-on-surfaces, e.g. KUPPA/lah style)
-report that no standalone wireframe contours were found. Contour crossings are
-reported as warnings in the status bar; only degenerate zero-area contours are
-rejected. The 15-marker DGK Checker remains a structural marker scan; geometry
-validation is a separate check.
-The reader currently supports the project's known PowerSHAPE DGK 20118
-container signature; compatibility with other DGK versions should be verified
-against files saved by those versions.
+## PowerMILL / PowerSHAPE Projects (Sab Se Important)
 
-The CNC posts currently included are Fanuc, Heidenhain, and GRBL (metric,
-absolute coordinates, standard G0/G1/G2/G3). GRBL tool changes are manual;
-select the tool before running the program. Coolant commands are optional.
-Toolpath offsets use the exact Clipper library (pyclipper) when installed;
-otherwise a raster fallback is used and the CNC status line notes it.
-Heavy operations (photo tracing, DGK parsing, toolpath build, exports) run in
-a background thread with an animated spinner, so the UI stays responsive.
-Always verify controller settings, travel limits, work zero, and generated
-programs for the target machine, then perform a safe simulation or air-cut
-before machining. Other machines/controllers need their own verified post.
+Factory mein PowerMILL / PowerSHAPE se bani files is tab mein seedha khulti hain — **project folder**, **`.zip`**, ya **`.pmlprj`** file.
 
-PowerSHAPE test order (samples folder):
- 1. samples/test_plate_circles.dgk   (3 circles: r=3, 6.25, 11.25 mm)
- 2. samples/test_plate.dxf
- 3. samples/test_plate_plate.stl
+### Step-by-Step Workflow
+1. **PowerMILL Tab** kholein → **Open Folder** (ya **ZIP / .pmlprj**) par click kar ke apna project folder select karein *(jaise `172`, `789`, `sw26` waghera)*.
+2. **Left Side Tree** mein saari files dikhti hain: `Toolpaths` / `Tools` / `NC Programs` / `Models` / `Workplanes` / `Levels` → kisi bhi file par click karein → **Right Side** par Details + Preview khul jayega.
+3. **Preview Tab** — file ki picture khud ban kar dikhti hai:
+   - `.h` / `.nc` file → toolpath ki picture *(blue = cutting)*
+   - `.stl` / `.obj` file → 3D model ki picture
+   - Project kholte hi pehli STL/OBJ file ki picture auto load hoti hai.
+4. **3D Model Chahiye (Poora Solid Dekhna Ho)?**
+   *(PowerSHAPE `.psmodel` file encrypted hoti hai — is liye neeche diye steps follow karein)*:
+   - Tree mein `.psmodel` file select karein.
+   - Toolbar par chhota **`PS`** button dabayein *(ya right-click → **Open in PowerSHAPE**)* → file PowerSHAPE mein khul jayegi.
+   - PowerSHAPE mein: `File > Save As > .stl` *(ya `.obj`)*.
+   - Wapas **DGK CAD Studio** mein aa kar woh `.stl` file select karein → **3D Preview** → poora 3D model + **Save STL** / **Save OBJ** buttons.
+5. **G-code File (`.h` / `.nc`) Dekhna Ho?**
+   - File select karein → **G-code** button → editor mein code dekhein → **3D Preview** → color-coded toolpath *(orange = deep, cyan = top)*.
+
+> **Note:** `.h` / `.nc` files sirf machine paths hain — un se solid STL nahi banta. Solid model ke liye hamesha `.stl` / `.obj` chahiye.
+
+---
+
+## Draw Tab — Apni Drawing Banayein (30+ Tools)
+
+AutoCAD-style 2D CAD canvas:
+`Select`, `Move`, `Line`, `Polyline`, `Rectangle`, `Circle`, `Ellipse`, `Centre Mark`, `Ring/Washer`, `Star`, `Round Rect`, `Slot`, `Offset`, `Mirror`, `Pocket`, `Fillet`, `Chamfer`, `Rotate`, `Array (Grid & PCD)`, `Text`, `Trim`, `Extend`, `Spline`, `Arc`, `Hatch`, `Scale`, `Copy`, `Dimension`, `Measure`, `Erase`, `Cut Region`, `Join`.
+
+- **Object Snap:** Endpoint / Midpoint / Centre / Quadrant / Grid
+- **Shortcuts:** Ortho (`F8`), Grid (`F7`), Snap (`F9`), Undo/Redo (`Ctrl+Z` / `Ctrl+Y` — 150 steps)
+- **Multi-Sheet:** `File > New Sheet` (`Ctrl+N`) — har sheet par alag job/part
+- **Command Line:** `x,y` | `@dx,dy` | `length<angle` | `20x10` | `D20`
+
+---
+
+## Photo → DGK / DXF / STL (Photo Tracing)
+
+- **Photo Tab** se `JPG` / `PNG` / `BMP` photo load karein → contours auto trace hote hain → `.dgk` / `.dxf` / `.stl` export karein.
+- Webcam/Camera se direct capture bhi maujood hai.
+- **3D Preview** mein photo texture ke saath model dekhein.
+
+---
+
+## CNC / G-code Tab
+
+- **Supported Controllers & Posts:** Fanuc ISO, Heidenhain `.h` (Conversational: `TNC 155`, `TNC 355`, `TNC 640`, `TNC 2500`, `iTNC 530`), `GRBL`, aur ISO variants (`Siemens 828D/840D`, `Mitsubishi M80/M800`, `Haas NGC`, `Syntec 21MA/22MA`, `GSK 980M/25i`, `Fagor 8055/8060`, `Mach3/Mach4`, `LinuxCNC`) + **60+ machine posts** (`.cut` se).
+- **Operations:** `Cutout`, `Pocket`, `Engrave`, `Drill`
+- **Canned Drill Cycles:** `G81` (Drill) / `G83` (Peck Drill)
+- **Advanced Toolpath Controls:** Ramp Entry, Holding Tabs, T-Slot Cutter (undercut), V-Bit engraving (auto width/depth), Pending/Skin allowance, Stepover/Finish %
+- **Options:** Climb/Conventional milling, Corner/Centre zero, Coolant `M8`, `N` line numbers
+- **Preview & Estimate:** Color-coded 3D toolpath + estimated machining time + cut/rapid length
+- **Export & Presets:** Save G-code (`Fanuc .nc` / `Heidenhain .h`) + Save/Load presets (feeds, tool, custom header/footer)
+
+> **Note:** ISO variant posts abhi **BETA** mein hain — machine par chalane se pehle simulation / air-cut zaroor karein.
+
+---
+
+## File Converter & 3D Preview Tab
+
+| Input Format | Output Formats | Use |
+| :--- | :--- | :--- |
+| `DXF` / `SVG` / `DGK` | `DXF`, `SVG`, `DGK`, `CSV`, `STL` | Batch vector conversion |
+| `STL` / `OBJ` | `STL` (binary), `OBJ` | 3D mesh conversion |
+
+- **3D Preview:** Shaded 3D model viewer (`drag = rotate`, `wheel = zoom`), `Save STL / Save OBJ`, `Slice -> G-code`, aur photo texture overlay.
+
+---
+
+## License & Free Trial
+
+- **Free Trial:** **6 exports** free *(save / convert / G-code export count hota hai)*. Trial ke baad app khulta aur preview dikhata hai, lekin export lock ho jata hai.
+- **Activation:**
+  1. `Help > Activate License` par click karein.
+  2. Apna **Machine ID** copy karein.
+  3. **WhatsApp:** `0321-6926370` par bhejein aur license key hasil karein *(lifetime ya 3/6/12/24 months plans)*.
+
+> **Note:** Machine ID har PC ka alag hota hai aur key usi PC par kaam karti hai. Clock-tamper protection shamil hai — system date sahi rakhein.
+
+---
+
+## Important Safety Notice
+
+Machine par G-code chalane se pehle **controller settings, travel limits, G43 tool offset, G54 work zero verify karein** aur **air-cut / simulation zaroor karein**. Ye software program generate karta hai — machine aur operator safety aap ki apni zimmedari hai.
+
+---
+
+## Technical Details (Developers Ke Liye)
+
+- **Source:** `dgk_cad_studio.py` + `dgk_*.py` modules
+- **Run from Source:** `python dgk_cad_studio.py`
+- **Build Scripts:** `build_quick.bat` *(PyInstaller test exe)* | `build_release.bat` *(Nuitka + Inno Setup installer)*
+- **Environment:** Python 3.15 | Dependencies: `numpy`, `opencv`, `pillow`, `pyclipper`, `mapbox_earcut`, `cryptography`
