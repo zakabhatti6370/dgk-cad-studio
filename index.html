@@ -55,10 +55,10 @@
       "description": "Converts photos and drawings into CAD vectors, DGK, DXF, SVG, STL and CNC G-code for standard and conversational controllers.",
       "url": "https://zakabhatti6370.github.io/dgk-cad-studio/",
       "image": "https://zakabhatti6370.github.io/dgk-cad-studio/og-image.png",
-      "softwareVersion": "3.2.1",
+      "softwareVersion": "3.2.5",
       "downloadUrl": "https://drive.google.com/file/d/19IPgv9wuxR0ptAwRc0K4xEBEz5Cmg51-/view?usp=sharing",
       "inLanguage": "en",
-      "dateModified": "2026-12-14"
+      "dateModified": "2026-12-16"
     },
     {
       "@type": "FAQPage",
@@ -165,6 +165,20 @@
   .trial p { color: #537790; margin-bottom: 24px; }
   .trial .big { font-size: 46px; font-weight: 800; color: #0284c7; }
 
+  /* Demo video */
+  .demo-video { max-width: 980px; margin: 0 auto; border-radius: 16px; overflow: hidden;
+    border: 1px solid #cfe3f5; box-shadow: 0 18px 45px rgba(15,76,129,.16); background:#0f172a; }
+  .demo-video video { width: 100%; height: auto; display: block; }
+
+  /* Requirements table */
+  .reqs { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; max-width: 860px; margin: 0 auto; }
+  .reqs table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .reqs th { background: #0f78a8; color: #fff; padding: 12px 16px; text-align: left; }
+  .reqs td { padding: 11px 16px; border-top: 1px solid #e2e8f0; }
+  .reqs tr:nth-child(even) td { background: #f8fafc; }
+  .reqs td:first-child { font-weight: 700; color: #0f4c81; white-space: nowrap; }
+  .ok { color: #059669; font-weight: 700; }
+
   /* Contact */
   .contact { text-align: center; }
   .contact .btn { background: #25d366; color: #fff; font-size: 17px; padding: 15px 36px; }
@@ -191,6 +205,7 @@
     h2 { font-size: 27px; }
     .trial { padding: 34px 18px; }
     .trial .big { font-size: 38px; }
+    .reqs td:first-child { white-space: normal; }
   }
 </style>
 </head>
@@ -201,8 +216,8 @@
     <div class="logo">DGK <span>CAD</span> Studio</div>
     <div class="navlinks">
       <a href="#features">Features</a>
-      <a href="#formats">Formats</a>
-      <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
+      <a href="#reqs">Requirements</a>
       <a href="#faq">FAQ</a>
       <a href="https://drive.google.com/file/d/19IPgv9wuxR0ptAwRc0K4xEBEz5Cmg51-/view?usp=sharing" class="btn-nav">Download</a>
     </div>
@@ -217,7 +232,7 @@
       <a href="https://drive.google.com/file/d/19IPgv9wuxR0ptAwRc0K4xEBEz5Cmg51-/view?usp=sharing" class="btn btn-primary">Download Free Trial</a>
       <a href="https://wa.me/923216926370" target="_blank" class="btn btn-ghost">WhatsApp Support</a>
     </div>
-    <div class="hero-note">Windows 10 / 11 &bull; 64-bit &bull; No Python or extra software needed &bull; v3.2.1</div>
+    <div class="hero-note">Windows 10 / 11 64-bit &bull; Dual-core PC, 4 GB RAM &bull; No Python or extra software needed &bull; v3.2.5</div>
     <div class="hero-shot">
       <img src="photo-cad-vectors.jpg" alt="DGK CAD Studio - photo to CAD vectors, DXF, STL and CNC G-code software screenshot" width="1244" height="848">
     </div>
@@ -233,7 +248,7 @@
       <div class="card"><div class="ico">🧊</div><h3>3D Preview</h3><p>Interactive 3D viewer with your photo textured on the model — Top, Front, Right, Iso views, live X/Y readout.</p></div>
       <div class="card"><div class="ico">📐</div><h3>DGK / DXF / SVG / CSV</h3><p>Export DGK wireframe plus DXF, SVG and coordinate CSV for any CAD or CAM software.</p></div>
       <div class="card"><div class="ico">🖨️</div><h3>STL 3D Models</h3><p>Flat-plate STL for 3D printing and relief STL from photo depth — ready for slicers.</p></div>
-      <div class="card"><div class="ico">⚙️</div><h3>CNC G-code</h3><p>60+ machine posts (Fanuc, Hurco, Heidenhain…) plus Standard ISO, iTNC 530 / TNC 640 ISO, TNC 355 / TNC 2500 conversational &amp; GRBL. Canned drill cycles (G81/G83), ramp entry, holding tabs, T-slot &amp; V-bit support, time estimate, presets &amp; save-time format dialog.</p></div>
+      <div class="card"><div class="ico">⚙️</div><h3>CNC G-code</h3><p>60+ machine posts (Fanuc, Hurco, Heidenhain…) plus Standard ISO, iTNC 530 / TNC 640 ISO, TNC 355 / TNC 2500 conversational &amp; GRBL. Canned drill cycles (G81/G83/G84), 2-tool counterbore, relief 3D, V-carve &amp; 19 machining strategies — time estimate, presets &amp; save-time format dialog.</p></div>
       <div class="card"><div class="ico">🧊</div><h3>STL → G-code Slicing</h3><p>Open any STL/OBJ mesh, slice at your Z-height (or auto multi-level pockets) and generate machine-ready G-code — no CAM software needed.</p></div>
       <div class="card"><div class="ico">🛰️</div><h3>PowerMILL Tab</h3><p>Scan a PowerMILL project folder, group entities, post-process .cut toolpaths to 60+ machine G-code and preview G-code in 3D.</p></div>
       <div class="card"><div class="ico">🎨</div><h3>Colorful 3D Toolpath</h3><p>Open any .nc/.h G-code and see a color-coded 3D toolpath — depth gradient (orange = deep, cyan = surface) with legend.</p></div>
@@ -260,6 +275,40 @@
         <tr><td>.cut (PowerMILL)</td><td><span class="tag">G-code</span></td><td>Post-process to 60+ machine formats</td></tr>
       </table>
     </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <p class="sub">Photo to CAD vectors, DGK, DXF, STL and CNC G-code — real workflow demo.</p>
+    <div class="demo-video">
+      <video controls preload="metadata" poster="photo-cad-vectors.jpg">
+        <source src="Photo%20to%20CAD%20Vectors%20.Video.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="reqs">
+  <div class="wrap">
+    <h2>System Requirements</h2>
+    <p class="sub">Runs on almost any Windows PC — no extra software needed.</p>
+    <div class="reqs">
+      <table>
+        <tr><th>Component</th><th>Minimum</th><th>Recommended</th></tr>
+        <tr><td>Operating System</td><td>Windows 10 (64-bit)</td><td>Windows 11 (64-bit)</td></tr>
+        <tr><td>Processor (CPU)</td><td>Dual-core 2.0 GHz (any x64)</td><td>Quad-core 2.5 GHz or faster</td></tr>
+        <tr><td>Memory (RAM)</td><td>4 GB</td><td class="ok">8 GB</td></tr>
+        <tr><td>Storage (Hard Disk)</td><td>500 MB free space</td><td class="ok">1 GB free space</td></tr>
+        <tr><td>Graphics (GPU)</td><td>Integrated graphics OK</td><td>Any DirectX 11 GPU</td></tr>
+        <tr><td>Display</td><td>1366 × 768</td><td class="ok">1920 × 1080</td></tr>
+        <tr><td>Internet</td><td colspan="2">Not required — works fully offline</td></tr>
+        <tr><td>Extra Software</td><td colspan="2">None — Python &amp; libraries built-in</td></tr>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:18px; font-size:13px;">Large photos (12+ MP) and heavy STL slicing benefit from 8 GB RAM. Older dual-core PCs work fine for normal photo tracing and G-code generation.</p>
   </div>
 </section>
 
@@ -294,7 +343,7 @@
       <div class="card"><h3>Photo Tracing</h3><p>Snap a photo of any design — a jali pattern, logo, PCB artwork or engraving — and the tool traces it into clean vector contours automatically. Adjust threshold, contrast and blur to get perfect results.</p></div>
       <div class="card"><h3>DGK &amp; DXF Export</h3><p>Export DGK wireframe files plus DXF, SVG and coordinate CSV — ready for any CAD or CAM workflow.</p></div>
       <div class="card"><h3>3D STL Models</h3><p>Generate flat-plate STL for 3D printing, or relief STL from photo depth — import directly into your slicer or CAM software.</p></div>
-      <div class="card"><h3>CNC G-code</h3><p>Built-in Standard ISO and conversational post processors produce cut-out, pocket, engrave and drill G-code — with toolpath preview before you run the machine.</p></div>
+      <div class="card"><h3>CNC G-code</h3><p>PowerMill-style Strategy Selector with 19 machining strategies — cut-out, pocket, engrave, drill cycles (G81/G83/G84), counterbore, relief 3D, V-carve — plus toolpath preview before you run the machine.</p></div>
       <div class="card"><h3>File Converter</h3><p>Open and convert existing DGK, DXF, SVG, STL and OBJ files between formats — a built-in DGK reader validates DGK files.</p></div>
       <div class="card"><h3>Fully Offline</h3><p>Your files never leave your PC. No subscription, no cloud — one-time license after a 6-export free trial.</p></div>
     </div>
@@ -326,7 +375,7 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>DGK CAD Studio v3.2.1</strong> &bull; Developed by <a href="https://zakabhatti6370.github.io/My-portfolio/index.html" target="_blank" rel="noopener noreferrer"><strong>ZakaUllah Bhatti</strong></a> &bull; <a href="https://github.com/zakabhatti6370" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    <p><strong>DGK CAD Studio v3.2.5</strong> &bull; Developed by <a href="https://zakabhatti6370.github.io/My-portfolio/index.html" target="_blank" rel="noopener noreferrer"><strong>ZakaUllah Bhatti</strong></a> &bull; <a href="https://github.com/zakabhatti6370" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     <p style="margin-top:6px;">© 2026 DGK CAD Studio. All rights reserved. &bull; <a href="#">Privacy</a></p>
   </div>
 </footer>
