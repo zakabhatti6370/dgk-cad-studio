@@ -42,9 +42,9 @@
       "operatingSystem": "Windows 10, Windows 11",
       "offers": {
         "@type": "Offer",
-        "price": "0",
+        "price": "20",
         "priceCurrency": "USD",
-        "description": "Free 6-export trial; one-time license key available after trial"
+        "description": "Free 6-export trial; one-time $20 USD license key tied to Machine ID"
       },
       "author": {
         "@type": "Person",
@@ -99,7 +99,7 @@
           "name": "How does licensing work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "6 free exports, then a one-time license key tied to your PC. Message us on WhatsApp with your Machine ID."
+            "text": "6 free exports, then a one-time $20 USD license key tied to your Machine ID. Message us on WhatsApp with your Machine ID."
           }
         },
         {
@@ -159,6 +159,23 @@
   .card .ico { font-size: 28px; margin-bottom: 10px; }
   .card h3 { font-size: 17px; margin-bottom: 8px; color: #0f172a; }
   .card p { font-size: 14px; color: #475569; }
+  .card img.tab-shot { width: 100%; height: auto; border-radius: 10px; border: 1px solid #dbe8f1; margin-bottom: 12px; display: block; cursor: zoom-in; transition: transform .18s ease, box-shadow .18s ease; }
+  .card img.tab-shot:hover { transform: scale(1.015); box-shadow: 0 8px 20px rgba(15,76,129,.12); }
+
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(15,47,74,.78); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
+  .lightbox.open { display: flex; }
+  .lightbox-panel { position: relative; max-width: 1120px; width: 100%; background: #ffffff; border: 1px solid #cfe3f5; border-radius: 16px; padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.32); }
+  .lightbox-panel img { width: 100%; max-height: 78vh; object-fit: contain; display: block; border-radius: 10px; background: #f5f9fc; }
+  .lightbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; font-size: 14px; color: #0f4c81; font-weight: 700; }
+  .lightbox-close { border: 1px solid #bae6fd; background: #eff8ff; color: #0369a1; border-radius: 8px; padding: 6px 14px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .lightbox-close:hover { background: #dbeafe; }
+
+  .proof-box { max-width: 880px; margin: 0 auto; background: #fff; border: 1px solid #cfe3f5; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(15,76,129,.08); }
+  .proof-head { background: #e8f4fc; border-bottom: 1px solid #cfe3f5; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 700; color: #0f4c81; }
+  .proof-box pre { padding: 18px; overflow-x: auto; font-family: Consolas, "Courier New", monospace; font-size: 13px; line-height: 1.55; color: #0f2f4a; background: #fafdff; }
+  .proof-note { padding: 12px 18px; background: #f3f9fd; border-top: 1px solid #dbe8f1; font-size: 13px; color: #475569; }
+  .copy-btn { border: 1px solid #7dd3fc; background: #ffffff; color: #0369a1; border-radius: 7px; padding: 5px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .copy-btn:hover { background: #dbeafe; }
 
   .formats, .reqs { background: #fff; border-radius: 12px; border: 1px solid #dbe8f1; overflow: hidden; }
   .reqs { max-width: 860px; margin: 0 auto; }
@@ -177,8 +194,9 @@
   .step p { font-size: 13px; color: #475569; }
 
   .trial { background: linear-gradient(135deg, #e8f5ff, #d5effc); color: #0f4c81; border: 1px solid #9dd9ef; border-radius: 18px; padding: 44px; text-align: center; box-shadow: 0 12px 30px rgba(14,165,233,.08); }
-  .trial p { color: #334155; margin-bottom: 20px; }
-  .trial .big { font-size: 44px; font-weight: 800; color: #0284c7; }
+  .trial p { color: #334155; margin-bottom: 18px; }
+  .trial .big { font-size: 42px; font-weight: 800; color: #0284c7; }
+  .trial-list { list-style: none; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; font-size: 14px; color: #0f2f4a; font-weight: 600; margin-bottom: 12px; }
 
   .demo-video { width: fit-content; max-width: 100%; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 1px solid #cfe3f5; box-shadow: 0 18px 45px rgba(15,76,129,.12); background: #e2eef8; }
   .demo-video video { display: block; width: auto; height: auto; max-height: 560px; max-width: 100%; margin: 0 auto; }
@@ -199,7 +217,7 @@
     section { padding: 46px 0; }
     h2 { font-size: 26px; }
     .trial { padding: 32px 18px; }
-    .trial .big { font-size: 36px; }
+    .trial .big { font-size: 34px; }
     .reqs td:first-child { white-space: normal; }
   }
 </style>
@@ -211,9 +229,10 @@
     <div class="logo">DGK <span>CAD/CAM</span> Studio</div>
     <div class="navlinks">
       <a href="#whatsnew">v3.4.0</a>
-      <a href="#features">Features</a>
-      <a href="#formats">Formats</a>
-      <a href="#faq">FAQ</a>
+      <a href="#tab-gallery">Tabs</a>
+      <a href="#command-cad">Command CAD</a>
+      <a href="#sample-gcode">T1+T2 Proof</a>
+      <a href="#pricing">Pricing</a>
       <a href="#download" class="btn-nav">Download</a>
     </div>
   </div>
@@ -250,17 +269,118 @@
   </div>
 </section>
 
+<section id="command-cad" class="section-white">
+  <div class="wrap">
+    <h2>Scriptable CAD Command Line</h2>
+    <p class="sub">Build repeatable 2D profiles with layers, rectangles, lines, and circles using a compact AutoCAD-style command box.</p>
+    <div class="proof-box">
+      <div class="proof-head">
+        <span>Draw / CAD Command Input &bull; Layered Geometry</span>
+        <button type="button" id="copy-cmd-btn" class="copy-btn">Copy Script</button>
+      </div>
+      <pre id="cad-cmd-script">LAYER 0
+RECT -55,-45 55,15
+LINE -62,15 0,55
+LINE 0,55 62,15
+LINE -62,15 -55,15
+LINE 62,15 55,15
+LAYER 1
+RECT -14,-45 14,-8
+RECT -42,-12 -24,6
+RECT 24,-12 42,6
+RECT -35,22 35,38
+LAYER 2
+CIRCLE -46,-36 3
+CIRCLE 46,-36 3
+CIRCLE -46,6 3
+CIRCLE 46,6 3
+CENTER</pre>
+      <div class="proof-note">Draft exact coordinates offline, inspect in CAD Vector Preview &amp; 3D Preview, then export DXF, DGK, or G-code.</div>
+    </div>
+  </div>
+</section>
+
+<section id="sample-gcode" class="section-soft">
+  <div class="wrap">
+    <h2>Sample T1+T2 Multi-Tool Output</h2>
+    <p class="sub">Safe-Z retract before tool change, spindle stop, tool call, and RPM/feed re-emission for workshop confidence.</p>
+    <div class="proof-box">
+      <div class="proof-head">
+        <span>T1 (6mm Roughing / Profile) &rarr; T2 (3mm Counterbore / Detail)</span>
+        <span>Safe Retract &bull; M5 &bull; S/F Re-Emit</span>
+      </div>
+      <pre>G90 G21 G17
+; --- T1: 6mm End Mill (Profile) ---
+T1 M6
+S2000 M3
+G0 Z30.000
+G0 X0.000 Y0.000
+G1 Z-1.500 F200
+G1 X120.000 Y0.000 F500
+G0 Z30.000
+M5
+
+; --- Safe Tool Change to T2: 3mm End Mill (Counterbore) ---
+G0 Z30.000
+T2 M6
+S3200 M3
+G0 X45.000 Y25.000
+G1 Z-3.000 F180
+G0 Z30.000
+M5 M30</pre>
+      <div class="proof-note">Always run single-block, low feed override, and Z-up air-cut verification on your machine before production cutting.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-gallery" class="section-white">
+  <div class="wrap">
+    <h2>Workflow Tabs: Draw CAD to CNC G-code</h2>
+    <p class="sub">Click any screenshot to inspect it in full size — from 2D vectors to Heidenhain TNC 2500 G-code output.</p>
+    <div class="grid">
+      <figure class="card">
+        <img src="tab-draw-cad.png" class="tab-shot" data-caption="1. Draw / CAD — 2D Vector Canvas (tab-draw-cad.png)" alt="Draw CAD 2D vector canvas with layers, slots, circles and command line" loading="lazy">
+        <figcaption>
+          <h3>1. Draw / CAD — 2D Vector Canvas</h3>
+          <p>Create lines, slots, circles, and multi-sheet profiles with snap, Ortho, and command input.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <img src="tab-cad-vector-preview.png" class="tab-shot" data-caption="2. CAD Vector Preview — Contours &amp; XYZ Table (tab-cad-vector-preview.png)" alt="CAD Vector Preview 3D wireframe contours and XYZ coordinate table" loading="lazy">
+        <figcaption>
+          <h3>2. CAD Vector Preview — Contours &amp; XYZ Table</h3>
+          <p>Inspect loop geometry, 3D thickness, and exact X/Y/Z millimeter points before export.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <img src="tab-3d-preview.png" class="tab-shot" data-caption="3. 3D Preview — Shaded Mesh &amp; STL Check (tab-3d-preview.png)" alt="3D Preview shaded STL mesh model and toolpath inspection" loading="lazy">
+        <figcaption>
+          <h3>3. 3D Preview — Shaded Mesh &amp; STL Check</h3>
+          <p>Verify solid/surface orientation, pockets, and depth before STL saving or slicing.</p>
+        </figcaption>
+      </figure>
+      <figure class="card">
+        <img src="tab-cnc-gcode.png" class="tab-shot" data-caption="4. CNC / G-code — Heidenhain &amp; ISO Output (tab-cnc-gcode.png)" alt="CNC G-code tab generating Heidenhain TNC 2500 program and feeds" loading="lazy">
+        <figcaption>
+          <h3>4. CNC / G-code — Heidenhain &amp; ISO Output</h3>
+          <p>Configure controller, material, tool table, depths, and generate ready-to-review G-code.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
     <h2>Everything a CNC / CAD shop needs</h2>
     <p class="sub">From DGK to DXF conversion to photo vector tracing and machine-ready G-code.</p>
     <div class="grid">
-      <div class="card"><div class="ico">📷</div><h3>Photo → Vectors</h3><p>Auto-trace photos into clean CAD contours with adjustable threshold, contrast, blur, and circle detection.</p></div>
+      <div class="card"><div class="ico">📷</div><h3>Photo &rarr; Vectors</h3><p>Auto-trace photos into clean CAD contours with adjustable threshold, contrast, blur, and circle detection.</p></div>
       <div class="card"><div class="ico">🧊</div><h3>3D Preview</h3><p>Interactive 3D viewer with textured photo overlay — Top, Front, Right, Iso views, and live X/Y readout.</p></div>
       <div class="card"><div class="ico">📐</div><h3>DGK to DXF / SVG / CSV</h3><p>Convert DGK wireframe files to DXF, SVG, and coordinate CSV for CAD, CAM, or router workflows.</p></div>
       <div class="card"><div class="ico">🖨️</div><h3>STL 3D Models</h3><p>Flat-plate STL for 3D printing and relief STL from photo depth — ready for slicers.</p></div>
       <div class="card"><div class="ico">⚙️</div><h3>CNC G-code</h3><p>60+ machine posts, drill cycles (G81/G83/G84), 2-tool counterbore, relief 3D, V-carve, and multi-tool T1–T20 support.</p></div>
-      <div class="card"><div class="ico">🧊</div><h3>STL → G-code Slicing</h3><p>Slice STL/OBJ meshes at your Z-height or auto multi-level pockets to generate G-code locally.</p></div>
+      <div class="card"><div class="ico">🧊</div><h3>STL &rarr; G-code Slicing</h3><p>Slice STL/OBJ meshes at your Z-height or auto multi-level pockets to generate G-code locally.</p></div>
       <div class="card"><div class="ico">🛰️</div><h3>PowerMILL Tab</h3><p>Scan PowerMILL project folders, group entities, post-process .cut toolpaths, and preview G-code in 3D.</p></div>
       <div class="card"><div class="ico">🎨</div><h3>Colorful 3D Toolpath</h3><p>Inspect .nc/.h G-code with depth-gradient coloring (orange = deep, cyan = surface) and legend.</p></div>
       <div class="card"><div class="ico">🔁</div><h3>Batch File Converter</h3><p>Batch DGK to DXF, SVG, STL, and OBJ conversion locally without cloud uploads.</p></div>
@@ -314,7 +434,7 @@
         <tr><td>Memory (RAM)</td><td>4 GB</td><td class="ok">8 GB</td></tr>
         <tr><td>Storage (Hard Disk)</td><td>500 MB free space</td><td class="ok">1 GB free space</td></tr>
         <tr><td>Graphics (GPU)</td><td>Integrated graphics OK</td><td>Any DirectX 11 GPU</td></tr>
-        <tr><td>Display</td><td>1366 × 768</td><td class="ok">1920 × 1080</td></tr>
+        <tr><td>Display</td><td>1366 &times; 768</td><td class="ok">1920 &times; 1080</td></tr>
         <tr><td>Internet</td><td colspan="2">Not required — works fully offline</td></tr>
         <tr><td>Extra Software</td><td colspan="2">None — libraries built-in</td></tr>
       </table>
@@ -334,13 +454,18 @@
   </div>
 </section>
 
-<section style="padding-top:0;">
+<section id="pricing" style="padding-top:0;">
   <div class="wrap">
     <div class="trial">
-      <h2>Try it free — 6 exports</h2>
-      <p>No signup, no card. Install and test DGK to DXF &amp; vector exports today.</p>
-      <div class="big">FREE TRIAL</div>
-      <p style="margin-top:8px;">After the trial, a one-time license key unlocks the full tool.</p>
+      <h2>Simple Workshop Licensing</h2>
+      <p>Start with 6 free exports — then unlock one PC with a one-time license key.</p>
+      <div class="big">$20 USD / PC</div>
+      <ul class="trial-list">
+        <li>✓ 6 Free Trial Exports</li>
+        <li>✓ One-Time Payment (No Subscription)</li>
+        <li>✓ Instant WhatsApp Machine-ID Activation</li>
+      </ul>
+      <a href="https://wa.me/923216926370?text=Hi%2C%20I%20want%20the%20%2420%20license%20for%20DGK%20CAD%2FCAM%20Studio" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Get License on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -368,7 +493,7 @@
       <div class="card"><h3>How do I convert DGK to DXF?</h3><p>Open your DGK file, validate the geometry, and export to DXF, SVG, CSV, or STL locally on Windows.</p></div>
       <div class="card"><h3>Do I need extra CAD software?</h3><p>No. Standard DGK, DXF, STL, and G-code export works on its own.</p></div>
       <div class="card"><h3>Does it work offline?</h3><p>Yes — everything runs locally on your PC.</p></div>
-      <div class="card"><h3>How does licensing work?</h3><p>6 free exports, then a one-time license key tied to your Machine ID.</p></div>
+      <div class="card"><h3>How does licensing work?</h3><p>6 free exports, then a one-time $20 USD license key tied to your Machine ID.</p></div>
       <div class="card"><h3>What photo quality is needed?</h3><p>Clear, well-lit photos with good contrast work best.</p></div>
     </div>
   </div>
@@ -399,7 +524,7 @@
       <a href="https://drive.usercontent.google.com/download?id=1p1U9Tn1n9YfyvFjtg7tqzXhzdBNACI7_&amp;export=download" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" download>⬇ Portable Software (.exe)</a>
     </div>
     <p>Need a license or workshop pricing? Message us on WhatsApp.</p>
-    <a href="https://wa.me/923216926370?text=Hi%2C%20I%20want%20a%20license%20for%20DGK%20CAD%2FCAM%20Studio" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp: +92 321 6926370</a>
+    <a href="https://wa.me/923216926370?text=Hi%2C%20I%20want%20the%20%2420%20license%20for%20DGK%20CAD%2FCAM%20Studio" target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp: +92 321 6926370</a>
   </div>
 </section>
 
@@ -409,6 +534,59 @@
     <p style="margin-top:6px;">© 2026 DGK CAD/CAM Studio. All rights reserved. &bull; <a href="#privacy">Privacy</a></p>
   </div>
 </footer>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lightbox-panel">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button type="button" id="lightbox-close" class="lightbox-close">Close (Esc)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightbox-img');
+  const caption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('.tab-shot').forEach(function(el) {
+    el.addEventListener('click', function() {
+      img.src = el.getAttribute('src');
+      img.alt = el.getAttribute('alt') || '';
+      caption.textContent = el.dataset.caption || el.alt || '';
+      box.classList.add('open');
+    });
+  });
+
+  function closeBox() {
+    box.classList.remove('open');
+    img.src = '';
+  }
+
+  closeBtn.addEventListener('click', closeBox);
+  box.addEventListener('click', function(e) {
+    if (e.target === box) closeBox();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && box.classList.contains('open')) closeBox();
+  });
+
+  const copyBtn = document.getElementById('copy-cmd-btn');
+  const cmdPre = document.getElementById('cad-cmd-script');
+  if (copyBtn && cmdPre && navigator.clipboard) {
+    copyBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(cmdPre.textContent.trim()).then(function() {
+        const old = copyBtn.textContent;
+        copyBtn.textContent = 'Copied';
+        setTimeout(function() { copyBtn.textContent = old; }, 1600);
+      });
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
