@@ -1,13 +1,6 @@
-# DGK CAD/CAM Studio (v3.4.3)
+# <img width="1279" height="969" alt="DGK CADCAM Studio (v3 4 3)" src="https://github.com/user-attachments/assets/7847209b-6dab-47f8-8036-7134ffbfb95e" />
 
 **Ek complete CAD/CAM desktop tool** — photo se DGK/DXF/STL/G-code tak, PowerMILL/PowerSHAPE projects ka browser, 30+ CAD drawing tools, aur 3D preview — mehngay CAD software ki zaroorat ke baghair.
-
-<p align="center">
-  <img width="1244" height="848" alt="DGK CAD/CAM Studio" src="https://github.com/user-attachments/assets/327a17f3-fd64-480b-a128-7efb5a42c24c" />
-</p>
-
-![Uploading Screenshot 2026-12-29 201736.png…]()
-
 
 ## Install
 
@@ -16,7 +9,9 @@
 
 Download -link https://zakabhatti6370.github.io/dgk-cad-studio/
 ---
-
+<p align="center">
+  <img width="1244" height="848" alt="DGK CAD/CAM Studio" src="https://github.com/user-attachments/assets/327a17f3-fd64-480b-a128-7efb5a42c24c" />
+</p>
 ## PowerMILL / PowerSHAPE Projects (Sab Se Important)
 
 Factory mein PowerMILL / PowerSHAPE se bani files is tab mein seedha khulti hain — **project folder**, **`.zip`**, ya **`.pmlprj`** file.
