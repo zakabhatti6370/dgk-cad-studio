@@ -1,4 +1,4 @@
-# DGK CAD/CAM Studio (v3.4.0)
+# DGK CAD/CAM Studio (v3.4.3)
 
 **Ek complete CAD/CAM desktop tool** — photo se DGK/DXF/STL/G-code tak, PowerMILL/PowerSHAPE projects ka browser, 30+ CAD drawing tools, aur 3D preview — mehngay CAD software ki zaroorat ke baghair.
 
@@ -6,7 +6,8 @@
   <img width="1244" height="848" alt="DGK CAD/CAM Studio" src="https://github.com/user-attachments/assets/327a17f3-fd64-480b-a128-7efb5a42c24c" />
 </p>
 
----
+---<img width="1279" height="1023" alt="Screenshot 2026-12-29 201736" src="https://github.com/user-attachments/assets/e788ec00-03e3-455e-9655-9f30bbc72a1a" />
+
 
 ## Install
 
