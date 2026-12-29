@@ -4,7 +4,7 @@
 
 ## Install
 
-- **Setup Installer:** `DGK_CAD_Studio_Setup_v3.exe` *(double-click → Next → Install)*
+- **Setup Installer:** `DGK_CAD_Studio_Setup_v3.4.3.exe` *(double-click → Next → Install)*
 - **Portable EXE:** `DGK_CAD_Studio_v3.2.1.exe` *(kisi bhi folder se seedha chalega — extra software ki zaroorat nahi)*
 
 Download -link https://zakabhatti6370.github.io/dgk-cad-studio/
